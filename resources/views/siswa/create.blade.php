@@ -45,10 +45,12 @@
                         @error('jenis_kelamin')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div class="mb-3">
-                        <label for="no_hp" class="form-label">No. HP</label>
-                        <input id="no_hp" name="no_hp" type="tel" value="{{ old('no_hp') }}"
-                            class="form-control @error('no_hp') is-invalid @enderror" required>
-                        @error('no_hp')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <label for="nomor_hp" class="form-label">No. HP</label>
+                        <input id="nomor_hp" name="nomor_hp" type="tel" inputmode="numeric" pattern="[0-9]*"
+                            maxlength="255" value="{{ old('nomor_hp') }}"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                            class="form-control @error('nomor_hp') is-invalid @enderror" required>
+                        @error('nomor_hp')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                 </div>
                 <div class="card-footer bg-white p-3 d-flex justify-content-end gap-2">

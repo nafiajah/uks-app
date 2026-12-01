@@ -27,7 +27,7 @@ class SiswaController extends Controller
                 $query->where('nama', 'like', "%{$search}%")
                     ->orWhere('kelas', 'like', "%{$search}%")
                     ->orWhere('jurusan', 'like', "%{$search}%")
-                    ->orWhere('no_hp', 'like', "%{$search}%");
+                    ->orWhere('nomor_hp', 'like', "%{$search}%");
             });
         }
 
@@ -58,7 +58,7 @@ class SiswaController extends Controller
             'kelas' => ['required', 'string', 'max:255'],
             'jurusan' => ['required', 'string', 'max:255'],
             'jenis_kelamin' => ['required', Rule::in(['laki-laki', 'perempuan'])],
-            'nomor_hp' => ['required', 'string', 'max:255'],
+            'nomor_hp' => ['required', 'string', 'regex:/^[0-9]+$/', 'max:255'],
         ]);
 
         Siswa::create($validated);
@@ -92,7 +92,7 @@ class SiswaController extends Controller
             'kelas' => ['required', 'string', 'max:255'],
             'jurusan' => ['required', 'string', 'max:255'],
             'jenis_kelamin' => ['required', Rule::in(['laki-laki', 'perempuan'])],
-            'nomor_hp' => ['required', 'string', 'max:255'],
+            'nomor_hp' => ['required', 'string', 'regex:/^[0-9]+$/', 'max:255'],
         ]);
 
         $siswa->update($validated);

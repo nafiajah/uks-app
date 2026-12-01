@@ -18,7 +18,7 @@ class SiswaControllerTest extends TestCase
             'kelas' => 'X PPLG 1',
             'jurusan' => 'PPLG',
             'jenis_kelamin' => 'laki-laki',
-            'no_hp' => '081234567801',
+            'nomor_hp' => '081234567801',
         ]);
 
         $this->actingAs(new User(['role' => 'admin']))
@@ -31,7 +31,7 @@ class SiswaControllerTest extends TestCase
             ->get(route('siswa.create'))
             ->assertOk()
             ->assertSee('name="jurusan"', false)
-            ->assertSee('name="no_hp"', false)
+            ->assertSee('name="nomor_hp"', false)
             ->assertSee('name="jenis_kelamin"', false);
     }
 
@@ -43,7 +43,7 @@ class SiswaControllerTest extends TestCase
                 'kelas' => 'X PPLG 1',
                 'jurusan' => 'PPLG',
                 'jenis_kelamin' => 'perempuan',
-                'no_hp' => '081234567802',
+                'nomor_hp' => '081234567802',
             ])->assertRedirect(route('siswa.index'));
 
         $siswa = Siswa::where('nama', 'Siti Rahma')->firstOrFail();
@@ -59,7 +59,7 @@ class SiswaControllerTest extends TestCase
                 'kelas' => 'XI PPLG 2',
                 'jurusan' => 'PPLG',
                 'jenis_kelamin' => 'perempuan',
-                'no_hp' => '081234567802',
+                'nomor_hp' => '081234567802',
             ])->assertRedirect(route('siswa.index'));
 
         $this->assertDatabaseHas('siswas', [
@@ -73,5 +73,34 @@ class SiswaControllerTest extends TestCase
             ->assertRedirect(route('siswa.index'));
 
         $this->assertDatabaseMissing('siswas', ['id' => $siswa->id]);
+    }
+
+    public function test_phone_number_must_contain_only_digits(): void
+    {
+        $this->actingAs(new User(['role' => 'admin']))
+            ->post(route('siswa.store'), [
+                'nama' => 'Siti Rahma',
+                'kelas' => 'X PPLG 1',
+                'jurusan' => 'PPLG',
+                'jenis_kelamin' => 'perempuan',
+                'nomor_hp' => '0812ABC3456',
+            ])
+            ->assertSessionHasErrors('nomor_hp');
+    }
+
+    public function test_it_can_search_students_by_name(): void
+    {
+        Siswa::create([
+            'nama' => 'Dinda Putri',
+            'kelas' => 'XI PPLG 2',
+            'jurusan' => 'PPLG',
+            'jenis_kelamin' => 'perempuan',
+            'nomor_hp' => '081234567803',
+        ]);
+
+        $this->actingAs(new User(['role' => 'admin']))
+            ->get(route('siswa.index', ['search' => 'Dinda']))
+            ->assertOk()
+            ->assertSee('Dinda Putri');
     }
 }

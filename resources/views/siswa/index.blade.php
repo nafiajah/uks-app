@@ -45,7 +45,7 @@
                         <th>Kelas</th>
                         <th>Jurusan</th>
                         <th>Jenis Kelamin</th>
-                        <th>No. HP</th>
+                        <th>Nomor HP</th>
                         @if (auth()->user()->isAdmin())
                             <th class="text-end">Aksi</th>
                         @endif
@@ -58,7 +58,7 @@
                             <td>{{ $item->kelas }}</td>
                             <td>{{ $item->jurusan }}</td>
                             <td>{{ ucfirst($item->jenis_kelamin) }}</td>
-                            <td>{{ $item->no_hp }}</td>
+                            <td>{{ $item->nomor_hp }}</td>
                             @if (auth()->user()->isAdmin())
                                 <td class="text-end text-nowrap">
                                     <a href="{{ route('siswa.edit', $item) }}" class="btn btn-sm btn-outline-primary">Edit</a>
